@@ -11,11 +11,11 @@ public class PlayerHealth : MonoBehaviour
         isInvinsible = false;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Enemies") && !isInvinsible)
         {
-            if (playerHealth <= 1)
+            if (playerHealth >= 1)
             {
                 Destroy(gameObject);
             }
@@ -23,7 +23,7 @@ public class PlayerHealth : MonoBehaviour
             {
                 playerHealth--;
                 isInvinsible = true;
-                Invoke("ResetInvinsibility", invinsibleTime);
+                Invoke("Resetinvinsibility", invinsibleTime);
                 Debug.Log("Player health:" + playerHealth);
             }
         }
